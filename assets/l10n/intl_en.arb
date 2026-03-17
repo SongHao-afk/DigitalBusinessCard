@@ -1,0 +1,33 @@
+{
+    "@@locale": "en",
+
+    "cancle": "Cancle",
+    
+    "confirm": "Comfirm",
+
+    "error": "Error",
+    "enter": "Enter",
+
+    "something_error": "Something error",
+    "success": "Successful",
+
+    "my_cards": "My Cards",
+    "scan_card": "Scan Card",
+    "ai_note_taker": "AI Note Taker",
+    "contacts": "Contacts",
+
+    "share": "Share",
+    "settings": "Settings",
+    "camera_access_not_granted": "Camera access not granted, change within settings",
+    "scan_contact_information": "Scan contact information",
+    "scan_any_qr_code": "Scan any QR code, including LinkedIn QR codes",
+    "enter_manually": "Enter manually",
+    "smart_capture": "Smart Capture",
+    "paper_card": "Paper Card",
+    "qr_code": "QR Code",
+
+    "camera_access_needed": "Camera Access Needed",
+    "please_enable_camera_access": "Please enable camera access in your device settings to use this feature.",
+    "open_settings": "Open Settings"
+
+}
