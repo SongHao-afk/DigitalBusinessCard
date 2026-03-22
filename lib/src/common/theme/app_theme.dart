@@ -23,7 +23,7 @@ class AppTheme {
 
     return ThemeData(
       useMaterial3: true,
-
+      fontFamily: 'Poppins',
       // ========================
       // COLOR
       // ========================
@@ -36,6 +36,7 @@ class AppTheme {
       // TEXT
       // ========================
       textTheme: factory.create().apply(
+        fontFamily: 'Poppins', // Thêm dòng này vào đây
         bodyColor: colorScheme.onSurface,
         displayColor: colorScheme.onSurface,
       ),

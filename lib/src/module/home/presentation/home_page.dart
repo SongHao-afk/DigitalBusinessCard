@@ -1,4 +1,5 @@
 import 'package:auto_route/auto_route.dart';
+import 'package:digital_business_card/src/module/create_card/presentation/create_card_page.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -9,7 +10,6 @@ import '../../../common/constants/ui_const.dart';
 import '../../../common/extension/context_x.dart';
 import '../../card/presentation/card_tab.dart';
 import '../../contact/contact_tab.dart';
-import '../../notetaker/notetalker_tab.dart';
 import '../../scan/presentation/scan_bottomsheet.dart';
 import '../cubit/home_cubit.dart';
 
@@ -36,7 +36,7 @@ class _HomePageState extends State<HomePage> {
             children: [
               const CardTab(),
               const SizedBox.shrink(),
-              const NoteTakerTab(),
+              const CreateCardPage(),
               const ContactTab(),
             ],
           ),

@@ -1,4 +1,5 @@
 import 'package:digital_business_card/src/common/widgets/app_button.dart';
+import 'package:digital_business_card/src/module/create_card/presentation/create_card_page.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
@@ -37,7 +38,12 @@ class _CardTabState extends State<CardTab> {
           ),
           IconButton(
             onPressed: () {
-              //TODO: Add card
+              print("Button Add clicked!");
+              Navigator.push(
+                context,
+                
+                MaterialPageRoute(builder: (context) => const CreateCardPage()),
+              );
             },
             icon: const Icon(Icons.add),
           ),
