@@ -1,5 +1,5 @@
+import 'package:auto_route/auto_route.dart';
 import 'package:digital_business_card/src/common/widgets/app_button.dart';
-import 'package:digital_business_card/src/module/create_card/presentation/create_card_page.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
@@ -8,6 +8,7 @@ import '../../../../generated/colors.gen.dart';
 import '../../common/constants/ui_const.dart';
 import '../../common/extension/context_x.dart';
 import '../../common/widgets/app_text.dart';
+import '../../core/app/app_router.dart';
 
 class CardTab extends StatefulWidget {
   const CardTab({super.key});
@@ -32,18 +33,13 @@ class _CardTabState extends State<CardTab> {
         actions: [
           IconButton(
             onPressed: () {
-              //TODO: Edit card
+              context.router.push(const CreateCardRoute());
             },
             icon: const Icon(Icons.edit),
           ),
           IconButton(
             onPressed: () {
-              print("Button Add clicked!");
-              Navigator.push(
-                context,
-                
-                MaterialPageRoute(builder: (context) => const CreateCardPage()),
-              );
+              context.router.push(const CreateCardRoute());
             },
             icon: const Icon(Icons.add),
           ),

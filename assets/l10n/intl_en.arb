@@ -28,6 +28,40 @@
 
     "camera_access_needed": "Camera Access Needed",
     "please_enable_camera_access": "Please enable camera access in your device settings to use this feature.",
-    "open_settings": "Open Settings"
+    "open_settings": "Open Settings",
+
+    "save": "Save", 
+    "add": "Add", 
+    "delete_card": "Delete card", 
+    "preview_card": "Preview card", 
+    "card_style": "Card style", 
+    "images_layout": "Images & layout", 
+    "profile_picture": "Profile picture", 
+    "company_logo": "Company logo", 
+    "cover_photo": "Cover photo", 
+    "change_image_layout": "Change image layout", 
+    "personal_details": "Personal details", 
+    "full_name": "Full Name", 
+    "job_title": "Job Title", 
+    "department": "Department", 
+    "company": "Company", 
+    "headline": "Headline", 
+    "accreditations": "Accreditations", 
+    "tap_to_add_field": "Tap a field below to add it", 
+    "add_logo_qr": "Add logo in QR code", 
+    "customize_qr_desc": "Customize your QR code for better branding", 
+    "add_where_we_met": "Add 'Where We Met' detail", 
+    "add_where_we_met_desc": "Automatically add the location of where you met your contacts", 
+    "remove_blinq_branding": "Remove Blinq branding", 
+    "remove_blinq_branding_desc": "Remove Blinq branding when someone exports your contact to their phone",
+    "search": "Search",
+    "no_contacts_yet": "No contacts yet",
+    "share_back_description": "When you share your card and they share their details back, it will appear here.",
+    "share_my_card": "Share my card",
+    "no_contacts_yet": "No contacts yet",
+
+    "share_back_description": "When you share your card and they share their details back, it will appear here.",
+
+    "share_my_card": "Share my card"
 
 }

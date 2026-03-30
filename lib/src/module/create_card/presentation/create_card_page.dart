@@ -1,6 +1,13 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart'; // Thêm import này
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
+import '../../../../generated/colors.gen.dart';
+import '../../../common/extension/context_x.dart';
+import '../../../common/widgets/app_button.dart';
+import '../../../common/widgets/app_text.dart';
+import '../cubit/create_card_cubit.dart'; // Thêm import này
 import 'widgets/color_selector_section.dart';
 import 'widgets/image_layout_section.dart';
 import 'widgets/personal_details_section.dart';
@@ -14,130 +21,137 @@ class CreateCardPage extends StatelessWidget {
 
   Widget _buildSectionDivider() {
     return Container(
-      height: 12, // Độ dày của dải xám
+      height: 12.h,
       width: double.infinity,
-      color: const Color(0xFFF7F7F7), // Màu xám nhạt chuẩn giao diện
+      color: ColorName.grayF9,
     );
   }
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: Colors.white,
-      appBar: AppBar(
-        backgroundColor: Colors.white,
-        elevation: 0,
-        centerTitle: true,
-        leadingWidth: 80,
-        leading: TextButton(
-          onPressed: () => context.router.back(),
-          child: const Text(
-            'Cancel',
-            maxLines: 1,
-            softWrap: false,
-            style: TextStyle(
-              color: Colors.black,
-              fontSize: 14,
+    // BƯỚC SỬA LỖI: Bọc toàn bộ Scaffold bằng BlocProvider
+    return BlocProvider(
+      create: (context) => CreateCardCubit(),
+      child: Scaffold(
+        backgroundColor: ColorName.white,
+        appBar: AppBar(
+          backgroundColor: ColorName.white,
+          elevation: 0,
+          centerTitle: true,
+          leadingWidth: 80.w,
+          leading: TextButton(
+            onPressed: () => context.router.maybePop(),
+            child: AppText(
+              context.s.cancle,
+              maxLines: 1,
+              textColor: ColorName.black,
+              fontSize: 14.sp,
               fontWeight: FontWeight.w500,
             ),
           ),
-        ),
-        title: const Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Text(
-              'Blinq',
-              style: TextStyle(color: Colors.black, fontWeight: FontWeight.bold),
+          title: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              AppText(
+                'Blinq',
+                textColor: ColorName.black,
+                fontWeight: FontWeight.bold,
+                fontSize: 16.sp,
+              ),
+              SizedBox(width: 4.w),
+              Icon(Icons.edit, size: 16.sp, color: ColorName.black),
+            ],
+          ),
+          actions: [
+            // Sử dụng Builder hoặc BlocBuilder để lấy đúng context chứa Provider
+            BlocBuilder<CreateCardCubit, CreateCardState>(
+              builder: (context, state) {
+                return TextButton(
+                  onPressed: () => context.read<CreateCardCubit>().saveCard(),
+                  child: AppText(
+                    context.s.save,
+                    textColor: ColorName.grayBE,
+                    fontSize: 16.sp,
+                    fontWeight: FontWeight.bold,
+                  ),
+                );
+              },
             ),
-            SizedBox(width: 4),
-            Icon(Icons.edit, size: 16, color: Colors.black),
           ],
         ),
-        actions: [
-          TextButton(
-            onPressed: () {},
-            child: const Text(
-              'Save',
-              style: TextStyle(
-                color: Colors.grey,
-                fontSize: 16,
-                fontWeight: FontWeight.bold,
-              ),
-            ),
-          ),
-        ],
-      ),
-      body: SingleChildScrollView(
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
+        body: Column(
           children: [
-
-            const Padding(
-              padding: EdgeInsets.all(20),
-              child: ColorSelectorSection(),
-            ),
-            _buildSectionDivider(),
-
-            const Padding(
-              padding: EdgeInsets.all(20),
-              child: ImageLayoutSection(),
-            ),
-            _buildSectionDivider(),
-
-            const Padding(
-              padding: EdgeInsets.all(20),
-              child: PersonalDetailsSection(),
-            ),
-            _buildSectionDivider(),
-            const SocialLinksGrid(),
-            _buildSectionDivider(),
-            const Padding(
-              padding: EdgeInsets.all(20),
-              child: QrCodeSection(),
-            ),
-            _buildSectionDivider(),
-
-            const Padding(
-              padding: EdgeInsets.all(20),
-              child: SettingsSection(),
-            ),
-
-            _buildSectionDivider(),
-            Padding(
-              padding: const EdgeInsets.symmetric(vertical: 20),
-              child: Center(
-                child: TextButton.icon(
-                  onPressed: () {
-                  },
-                  icon: const Icon(Icons.delete, color: Colors.red, size: 20),
-                  label: const Text(
-                    'Delete card',
-                    style: TextStyle(
-                      color: Colors.red, 
-                      fontWeight: FontWeight.bold,
-                      fontSize: 16,
+            Expanded(
+              child: SingleChildScrollView(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Padding(
+                      padding: EdgeInsets.all(20.w),
+                      child: const ColorSelectorSection(),
                     ),
-                  ),
+                    _buildSectionDivider(),
+                    Padding(
+                      padding: EdgeInsets.all(20.w),
+                      child: const ImageLayoutSection(),
+                    ),
+                    _buildSectionDivider(),
+                    Padding(
+                      padding: EdgeInsets.all(20.w),
+                      child: const PersonalDetailsSection(),
+                    ),
+                    _buildSectionDivider(),
+                    const SocialLinksGrid(),
+                    _buildSectionDivider(),
+                    Padding(
+                      padding: EdgeInsets.all(20.w),
+                      child: const QrCodeSection(),
+                    ),
+                    _buildSectionDivider(),
+                    Padding(
+                      padding: EdgeInsets.all(20.w),
+                      child: const SettingsSection(),
+                    ),
+                    _buildSectionDivider(),
+                    Padding(
+                      padding: EdgeInsets.symmetric(vertical: 20.h),
+                      child: Center(
+                        child: TextButton.icon(
+                          onPressed: () {},
+                          icon: Icon(Icons.delete,
+                              color: ColorName.redDelete, size: 20.sp),
+                          label: AppText(
+                            context.s.delete_card,
+                            textColor: ColorName.redDelete,
+                            fontWeight: FontWeight.bold,
+                            fontSize: 16.sp,
+                          ),
+                        ),
+                      ),
+                    ),
+                    SizedBox(height: 20.h),
+                  ],
                 ),
               ),
             ),
-            
-            const SizedBox(height: 100), 
+            Container(
+              padding: EdgeInsets.fromLTRB(20.w, 10.h, 20.w, 30.h),
+              decoration: BoxDecoration(
+                color: ColorName.white,
+                boxShadow: [
+                  BoxShadow(
+                    color: ColorName.black.withOpacity(0.05),
+                    blurRadius: 10,
+                    offset: const Offset(0, -5),
+                  ),
+                ],
+              ),
+              child: AppButton(
+                onPressed: () {},
+                title: context.s.preview_card,
+              ),
+            ),
           ],
-        ),
-      ),
-
-      bottomSheet: Container(
-        color: Colors.white,
-        padding: const EdgeInsets.all(20),
-        child: ElevatedButton(
-          onPressed: () {},
-          style: ElevatedButton.styleFrom(
-            backgroundColor: Colors.black,
-            minimumSize: const Size(double.infinity, 56),
-            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-          ),
-          child: const Text('Preview card', style: TextStyle(color: Colors.white, fontSize: 16)),
         ),
       ),
     );

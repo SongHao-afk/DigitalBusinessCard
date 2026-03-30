@@ -1,5 +1,12 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+
+import '../../../../generated/colors.gen.dart';
+import '../../../generated/assets.gen.dart';
+import '../../common/extension/context_x.dart';
+import '../../common/widgets/app_button.dart';
+import '../../common/widgets/app_text.dart'; 
 
 @RoutePage()
 class ContactTab extends StatelessWidget {
@@ -8,150 +15,141 @@ class ContactTab extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: ColorName.white,
       appBar: AppBar(
-        backgroundColor: Colors.white,
+        backgroundColor: ColorName.white,
         elevation: 0,
         scrolledUnderElevation: 0, 
         leading: IconButton(
-          icon: const Icon(Icons.menu, color: Colors.black, size: 28),
+          icon: Assets.icons.icMenu.svg(
+            color: ColorName.black,
+            width: 28.w,
+            height: 28.h,
+          ),
           onPressed: () {},
         ),
-        title: const Text(
-          'Contacts',
-          style: TextStyle(
-            color: Colors.black,
-            fontWeight: FontWeight.bold,
-            fontSize: 20,
-          ),
+        title: AppText(
+          context.s.contacts, 
+          fontSize: 20.sp,
+          fontWeight: FontWeight.bold,
+          textColor: ColorName.black,
         ),
         centerTitle: true,
         actions: [
           IconButton(
-            icon: const Icon(Icons.ios_share, color: Colors.black, size: 24),
+            icon: Assets.icons.icShare.svg(
+              color: ColorName.black,
+              width: 24.w,
+              height: 24.h,
+            ),
             onPressed: () {},
           ),
           IconButton(
-            icon: const Icon(Icons.add, color: Colors.black, size: 30),
+            icon: Assets.icons.icAdd.svg(
+              color: ColorName.black,
+              width: 30.w,
+              height: 30.h,
+            ),
             onPressed: () {},
           ),
         ],
       ),
-
       body: Column(
         children: [
           Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+            padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 8.h),
             child: Container(
-              height: 44,
+              height: 44.h,
               decoration: BoxDecoration(
-                color: const Color(0xFFF0F0F0), // Background màu xám
-                borderRadius: BorderRadius.circular(12),
+                color: ColorName.grayF9, 
+                borderRadius: BorderRadius.circular(12.w),
                 border: Border.all(
-                  color: Colors.black12, // Border xám nhẹ
-                  width: 1,
+                  color: ColorName.grayBE, 
+                  width: 1.w, 
                 ),
               ),
-              child: const TextField(
-                cursorColor: Colors.black,
-                style: TextStyle(color: Colors.black, fontSize: 17),
+              child: TextField(
+                cursorColor: ColorName.black,
+                style: TextStyle(color: ColorName.black, fontSize: 17.sp),
                 decoration: InputDecoration(
-                  hintText: 'Search',
-                  hintStyle: TextStyle(color: Colors.black54, fontSize: 17),
-                  prefixIcon: Icon(
-                    Icons.search,
-                    color: Colors.black, // Icon màu đen
-                    size: 22,
-                  ),
-                  filled: false, 
+                  filled: true,
+                  fillColor: Colors.transparent, 
                   border: InputBorder.none,
                   enabledBorder: InputBorder.none,
                   focusedBorder: InputBorder.none,
-                  contentPadding: EdgeInsets.symmetric(vertical: 11),
+                  
+                  hintText: context.s.search,
+                  hintStyle: TextStyle(color: ColorName.grayBE, fontSize: 17.sp),
+                  prefixIcon: Padding(
+                    padding: EdgeInsets.all(11.w),
+                    child: Assets.icons.icSearch.svg(
+                      color: ColorName.black,
+                      width: 22.w,
+                      height: 22.h,
+                    ),
+                  ),
+                  contentPadding: EdgeInsets.symmetric(vertical: 11.h),
                 ),
               ),
-            ),
+            )
           ),
           Expanded(
             child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 40),
+              padding: EdgeInsets.symmetric(horizontal: 40.w),
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   Container(
-                    width: 130,
-                    height: 130,
-                    decoration: const BoxDecoration(
-                      color: Color(0xFFFFEBEB), 
+                    width: 130.w,
+                    height: 130.h,
+                    decoration: BoxDecoration(
+                      color: ColorName.grayF9, 
                       shape: BoxShape.circle,
                     ),
                     child: Center(
-                      child: Icon(
-                        Icons.contact_mail_rounded,
-                        size: 65,
-                        color: Colors.red.withOpacity(0.5),
+                      child: Assets.icons.icEmail.svg(
+                        width: 65.w,
+                        height: 65.h,
+                        color: ColorName.primary.withOpacity(0.5),
                       ),
                     ),
                   ),
-                  const SizedBox(height: 32),
-
-                  // Title
-                  const Text(
-                    'No contacts yet',
+                  SizedBox(height: 32.h),
+                  AppText(
+                    context.s.no_contacts_yet,
+                    fontSize: 20.sp,
+                    fontWeight: FontWeight.bold,
+                    textColor: ColorName.black,
                     textAlign: TextAlign.center,
-                    style: TextStyle(
-                      fontSize: 20,
-                      fontWeight: FontWeight.bold,
-                      color: Colors.black,
-                    ),
                   ),
-                  const SizedBox(height: 12),
-
-                  // Subtitle
-                  const Text(
-                    'When you share your card and they share their details back, it will appear here.',
+                  SizedBox(height: 12.h),
+                  AppText(
+                    context.s.share_back_description,
                     textAlign: TextAlign.center,
-                    style: TextStyle(
-                      fontSize: 14,
-                      color: Colors.grey,
-                      height: 1.4,
-                    ),
+                    fontSize: 14.sp,
+                    textColor: ColorName.grayBE,
                   ),
-                  const SizedBox(height: 40),
-
-                  // Button "Share my card"
+                  SizedBox(height: 40.h),
                   SizedBox(
-                    width: 240,
-                    height: 60,
-                    child: ElevatedButton(
-                      onPressed: () {
-                        // Logic share card
-                      },
-                      style: ElevatedButton.styleFrom(
-                        backgroundColor: Colors.black,
-                        foregroundColor: Colors.white,
-                        elevation: 0,
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(14),
-                        ),
+                    width: 240.w,
+                    height: 60.h,
+                    child: AppButton(
+                      onPressed: () {},
+                      style: AppButtonStyle(
+                        backgroundColor: ColorName.black,
+                        borderColor: ColorName.grayBE,
+                        borderWidth: 1.w, 
+                        textColor: ColorName.white,
                       ),
-                      child: const Row(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          Icon(Icons.ios_share, size: 20),
-                          SizedBox(width: 12),
-                          Text(
-                            'Share my card',
-                            style: TextStyle(
-                              fontSize: 16,
-                              fontWeight: FontWeight.bold,
-                            ),
-                          ),
-                        ],
+                      title: context.s.share_my_card,
+                      prefixIcon: Assets.icons.icShareCard.svg(
+                        width: 26.w,
+                        height: 26.h,
+                        color: ColorName.white,
                       ),
                     ),
                   ),
-                  const SizedBox(height: 60),
+                  SizedBox(height: 60.h),
                 ],
               ),
             ),

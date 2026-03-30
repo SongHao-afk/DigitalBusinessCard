@@ -1,7 +1,14 @@
 import 'dart:io'; 
 
 import 'package:flutter/material.dart';
-import 'package:image_picker/image_picker.dart'; 
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:image_picker/image_picker.dart';
+
+import '../../../../../generated/assets.gen.dart';
+import '../../../../../generated/colors.gen.dart';
+import '../../../../common/extension/context_x.dart';
+import '../../../../common/widgets/app_button.dart';
+import '../../../../common/widgets/app_text.dart'; 
 
 class ImageLayoutSection extends StatefulWidget {
   const ImageLayoutSection({super.key});
@@ -33,60 +40,65 @@ class _ImageLayoutSectionState extends State<ImageLayoutSection> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const Text('Images & layout', style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
-        const SizedBox(height: 16),
+        AppText(
+          context.s.images_layout, 
+          fontSize: 18.sp,
+          fontWeight: FontWeight.bold,
+          textColor: ColorName.black07, 
+        ),
+        SizedBox(height: 16.h),
         
         Container(
-          height: 150,
+          height: 150.h,
           width: double.infinity,
           decoration: BoxDecoration(
-            color: const Color(0xFF333639),
-            borderRadius: BorderRadius.circular(12),
+            color: ColorName.gray33,
+            borderRadius: BorderRadius.circular(12.w),
             image: _image != null 
               ? DecorationImage(image: FileImage(_image!), fit: BoxFit.cover)
               : null,
           ),
           child: _image == null 
-            ? const Center(child: Icon(Icons.image, color: Colors.white54, size: 50))
+            ? Center(child: Icon(Icons.image, color: ColorName.grayBE, size: 50.sp))
             : null,
         ),
         
-        const SizedBox(height: 16),
+        SizedBox(height: 16.h),
         SingleChildScrollView(
           scrollDirection: Axis.horizontal,
           child: Row(
             children: [
-              _buildImageButton(Icons.add, 'Profile picture', _pickImage),
-              _buildImageButton(Icons.add, 'Company logo', _pickImage),
-              _buildImageButton(Icons.add, 'Cover photo', _pickImage),
+              _buildImageButton(context.s.profile_picture, _pickImage),
+              _buildImageButton(context.s.company_logo, _pickImage),
+              _buildImageButton(context.s.cover_photo, _pickImage),
             ],
           ),
         ),
-        const SizedBox(height: 12),
+        SizedBox(height: 12.h),
         
-        OutlinedButton(
-          onPressed: _pickImage, 
-          style: OutlinedButton.styleFrom(
-            minimumSize: const Size(double.infinity, 48),
-            side: const BorderSide(color: Colors.black12),
-            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
-          ),
-          child: const Text('Change image layout', style: TextStyle(color: Colors.black)),
+        AppButton(
+          title: context.s.change_image_layout, 
+          onPressed: _pickImage,
+          buttonType: ButtonType.outline, 
         ),
       ],
     );
   }
-
-
-  Widget _buildImageButton(IconData icon, String label, VoidCallback onTap) {
+  Widget _buildImageButton(String label, VoidCallback onTap) {
     return Container(
-      margin: const EdgeInsets.only(right: 10),
+      margin: EdgeInsets.only(right: 10.w),
       child: ActionChip(
         onPressed: onTap, 
-        avatar: Icon(icon, size: 18, color: Colors.redAccent),
-        label: Text(label),
-        backgroundColor: const Color(0xFFF5F5F5),
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+        avatar: Assets.icons.icAdd.svg( 
+          width: 18.w, 
+          height: 18.h, 
+          color: ColorName.primary, 
+        ),
+        label: AppText(label, fontSize: 13.sp), 
+        backgroundColor: ColorName.grayF9, 
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(20.w),
+        ),
       ),
     );
   }

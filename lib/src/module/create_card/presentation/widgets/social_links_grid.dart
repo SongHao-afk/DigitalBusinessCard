@@ -1,4 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+
+import '../../../../../generated/assets.gen.dart';
+import '../../../../../generated/colors.gen.dart';
+import '../../../../common/extension/context_x.dart';
+import '../../../../common/widgets/app_text.dart';
 
 class SocialLinksGrid extends StatelessWidget {
   const SocialLinksGrid({super.key});
@@ -6,99 +12,101 @@ class SocialLinksGrid extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final List<Map<String, dynamic>> socialItems = [
-      {'icon': Icons.phone, 'label': 'Phone\nNumber'},
-      {'icon': Icons.email, 'label': 'Email'},
-      {'icon': Icons.link, 'label': 'Link'},
-      {'icon': Icons.location_on, 'label': 'Address'},
-      {'icon': Icons.language, 'label': 'Company\nWebsite'},
-      {'icon': Icons.business, 'label': 'LinkedIn'},
-      {'icon': Icons.camera_alt, 'label': 'Instagram'},
-      {'icon': Icons.close, 'label': 'X'},
-      {'icon': Icons.calendar_month, 'label': 'Calendly'},
-      {'icon': Icons.facebook, 'label': 'Facebook'},
-      {'icon': Icons.alternate_email, 'label': 'Threads'},
-      {'icon': Icons.play_circle_fill, 'label': 'YouTube'},
-      {'icon': Icons.chat, 'label': 'WhatsApp'},
-      {'icon': Icons.snapchat, 'label': 'Snapchat'},
-      {'icon': Icons.music_note, 'label': 'TikTok'},
-      {'icon': Icons.code, 'label': 'GitHub'},
-      {'icon': Icons.star, 'label': 'Yelp'},
-      {'icon': Icons.money, 'label': 'Venmo'},
-      {'icon': Icons.paypal, 'label': 'Paypal'},
-      {'icon': Icons.attach_money, 'label': 'CashApp'},
-      {'icon': Icons.discord, 'label': 'Discord'},
-      {'icon': Icons.message, 'label': 'Signal'},
-      {'icon': Icons.video_chat, 'label': 'Skype'},
-      {'icon': Icons.send, 'label': 'Telegram'},
-      {'icon': Icons.live_tv, 'label': 'Twitch'},
+      {'icon': Assets.icons.icPhone, 'label': 'Phone Number'}, 
+      {'icon': Assets.icons.icEmail, 'label': 'Email'},
+      {'icon': Assets.icons.icLink, 'label': 'Link'},
+      {'icon': Assets.icons.icAddress, 'label': 'Address'},
+      {'icon': Assets.icons.icWebsite, 'label': 'Company Website'},
+      {'icon': Assets.icons.icLinkedin, 'label': 'LinkedIn'},
+      {'icon': Assets.icons.icIns, 'label': 'Instagram'},
+      // {'icon': Assets.icons.icX, 'label': 'X'},
+      // {'icon': Assets.icons.icCalendar, 'label': 'Calendly'},
+      {'icon': Assets.icons.icFb, 'label': 'Facebook'},
+      {'icon': Assets.icons.icThreads, 'label': 'Threads'},
+      {'icon': Assets.icons.icYtb, 'label': 'YouTube'},
+      {'icon': Assets.icons.icWhatsap, 'label': 'WhatsApp'},
+      {'icon': Assets.icons.icSnapchat, 'label': 'Snapchat'},
+      {'icon': Assets.icons.icTiktok, 'label': 'TikTok'},
+      {'icon': Assets.icons.icGithub, 'label': 'GitHub'},
+      {'icon': Assets.icons.icYelp, 'label': 'Yelp'},
+      {'icon': Assets.icons.icVenmo, 'label': 'Venmo'},
+      {'icon': Assets.icons.icDiscord, 'label': 'Discord'},
+      {'icon': Assets.icons.icSkype, 'label': 'Skype'},
+      {'icon': Assets.icons.icTelegram, 'label': 'Telegram'},
+      {'icon': Assets.icons.icTwitch, 'label': 'Twitch'},
     ];
 
     return Column(
       children: [
         Padding(
-          padding: const EdgeInsets.symmetric(vertical: 20),
+          padding: EdgeInsets.symmetric(vertical: 20.h), 
           child: Container(
-            padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 20),
+            padding: EdgeInsets.symmetric(vertical: 10.h, horizontal: 20.w), 
             decoration: BoxDecoration(
-                color: Colors.white,
-                borderRadius: BorderRadius.circular(10),
+                color: ColorName.white,
+                borderRadius: BorderRadius.circular(10.w),
                 boxShadow: [
                   BoxShadow(
-                    color: Colors.black.withOpacity(0.05),
-                    blurRadius: 4,
-                    offset: const Offset(0, 2),
+                    color: ColorName.black.withOpacity(0.05),
+                    blurRadius: 4.w,
+                    offset: Offset(0, 2.h),
                   )
                 ]),
-            child: const Row(
+            child: Row(
               mainAxisSize: MainAxisSize.min,
               children: [
-                Text(
-                  'Tap a field below to add it',
-                  style: TextStyle(fontWeight: FontWeight.bold, fontSize: 15),
+                AppText(
+                  context.s.tap_to_add_field, 
+                  fontWeight: FontWeight.bold,
+                  fontSize: 15.sp, 
+                  textColor: ColorName.black,
                 ),
-                SizedBox(width: 8),
-                Icon(Icons.add, size: 20),
+                SizedBox(width: 8.w),
+                Assets.icons.icAdd.svg( 
+                  width: 20.w,
+                  height: 20.h,
+                  color: ColorName.black,
+                ),
               ],
             ),
           ),
         ),
 
         Container(
-          width: double.infinity, // Đảm bảo tràn hết chiều ngang
-          color: const Color(0xFFE5E5E5),
-          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 30),
+          width: double.infinity,
+          color: ColorName.grayE5, 
+          padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 30.h),
           child: GridView.builder(
             shrinkWrap: true,
             physics: const NeverScrollableScrollPhysics(),
-            gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+            gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
               crossAxisCount: 3,
-              mainAxisSpacing: 30,
-              crossAxisSpacing: 10,
+              mainAxisSpacing: 30.h,
+              crossAxisSpacing: 10.w,
               childAspectRatio: 0.85,
             ),
             itemCount: socialItems.length,
             itemBuilder: (context, index) {
+              final item = socialItems[index];
               return Column(
                 children: [
                   CircleAvatar(
-                    radius: 28,
-                    backgroundColor: const Color(0xFF2D2D2D),
-                    child: Icon(
-                      socialItems[index]['icon'] as IconData,
-                      color: Colors.white,
-                      size: 26,
+                    radius: 28.w,
+                    backgroundColor: ColorName.gray33,
+                    child: (item['icon'] as SvgGenImage).svg( 
+                      width: 26.w,
+                      height: 26.h,
+                      color: ColorName.white,
                     ),
                   ),
-                  const SizedBox(height: 10),
-                  Text(
-                    socialItems[index]['label'] as String,
+                  SizedBox(height: 10.h),
+                  AppText(
+                    item['label'] as String, 
                     textAlign: TextAlign.center,
-                    style: const TextStyle(
-                      fontSize: 13,
-                      fontWeight: FontWeight.w500,
-                      color: Colors.black,
-                      height: 1.2,
-                    ),
+                    fontSize: 13.sp,
+                    fontWeight: FontWeight.w500,
+                    textColor: ColorName.black,
+                    maxLines: 2,
                   ),
                 ],
               );
