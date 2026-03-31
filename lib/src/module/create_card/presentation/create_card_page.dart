@@ -1,13 +1,21 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart'; // Thêm import này
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
+import '../../../../generated/assets.gen.dart';
 import '../../../../generated/colors.gen.dart';
+import '../../../common/constants/ui_const.dart';
 import '../../../common/extension/context_x.dart';
+import '../../../common/utils/getit_utils.dart';
 import '../../../common/widgets/app_button.dart';
 import '../../../common/widgets/app_text.dart';
-import '../cubit/create_card_cubit.dart'; // Thêm import này
+import '../cubit/color_selector_cubit.dart';
+import '../cubit/create_card_cubit.dart';
+import '../cubit/image_layout_cubit.dart';
+import '../cubit/personal_details_cubit.dart';
+import '../cubit/qr_code_cubit.dart';
+import '../cubit/settings_section_cubit.dart';
 import 'widgets/color_selector_section.dart';
 import 'widgets/image_layout_section.dart';
 import 'widgets/personal_details_section.dart';
@@ -29,13 +37,20 @@ class CreateCardPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // BƯỚC SỬA LỖI: Bọc toàn bộ Scaffold bằng BlocProvider
-    return BlocProvider(
-      create: (context) => CreateCardCubit(),
+    return MultiBlocProvider(
+      providers: [
+        BlocProvider(create: (context) => getIt<CreateCardCubit>()),
+        BlocProvider(create: (context) => ImageLayoutCubit()),
+        BlocProvider(create: (context) => ColorSelectorCubit()),
+        BlocProvider(create: (context) => PersonalDetailsCubit()),
+        BlocProvider(create: (context) => QrCodeCubit()),
+        BlocProvider(create: (context) => SettingsSectionCubit()),
+      ],
       child: Scaffold(
         backgroundColor: ColorName.white,
         appBar: AppBar(
           backgroundColor: ColorName.white,
+          toolbarHeight: UIConst.toolbarHeight.h,
           elevation: 0,
           centerTitle: true,
           leadingWidth: 80.w,
@@ -45,7 +60,7 @@ class CreateCardPage extends StatelessWidget {
               context.s.cancle,
               maxLines: 1,
               textColor: ColorName.black,
-              fontSize: 14.sp,
+              fontSize: 14,
               fontWeight: FontWeight.w500,
             ),
           ),
@@ -53,17 +68,16 @@ class CreateCardPage extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             children: [
               AppText(
-                'Blinq',
+                UIConst.appShortName,
                 textColor: ColorName.black,
                 fontWeight: FontWeight.bold,
-                fontSize: 16.sp,
+                fontSize: 16,
+                padding: EdgeInsets.only(right: 4.w),
               ),
-              SizedBox(width: 4.w),
-              Icon(Icons.edit, size: 16.sp, color: ColorName.black),
+              Assets.icons.icEdit.svg(width: 16.w, color: ColorName.black),
             ],
           ),
           actions: [
-            // Sử dụng Builder hoặc BlocBuilder để lấy đúng context chứa Provider
             BlocBuilder<CreateCardCubit, CreateCardState>(
               builder: (context, state) {
                 return TextButton(
@@ -71,8 +85,9 @@ class CreateCardPage extends StatelessWidget {
                   child: AppText(
                     context.s.save,
                     textColor: ColorName.grayBE,
-                    fontSize: 16.sp,
+                    fontSize: 16,
                     fontWeight: FontWeight.bold,
+                    padding: EdgeInsets.only(right: 12.w),
                   ),
                 );
               },
@@ -86,50 +101,37 @@ class CreateCardPage extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Padding(
-                      padding: EdgeInsets.all(20.w),
-                      child: const ColorSelectorSection(),
-                    ),
+                    const ColorSelectorSection(),
                     _buildSectionDivider(),
-                    Padding(
-                      padding: EdgeInsets.all(20.w),
-                      child: const ImageLayoutSection(),
-                    ),
+                    const ImageLayoutSection(),
                     _buildSectionDivider(),
-                    Padding(
-                      padding: EdgeInsets.all(20.w),
-                      child: const PersonalDetailsSection(),
-                    ),
+                    const PersonalDetailsSection(),
                     _buildSectionDivider(),
                     const SocialLinksGrid(),
                     _buildSectionDivider(),
-                    Padding(
-                      padding: EdgeInsets.all(20.w),
-                      child: const QrCodeSection(),
-                    ),
+                    const QrCodeSection(),
                     _buildSectionDivider(),
-                    Padding(
-                      padding: EdgeInsets.all(20.w),
-                      child: const SettingsSection(),
-                    ),
+                    const SettingsSection(),
                     _buildSectionDivider(),
-                    Padding(
-                      padding: EdgeInsets.symmetric(vertical: 20.h),
+                    Container(
+                      padding: EdgeInsets.only(bottom: 20.h),
+                      color: ColorName.grayF9,
                       child: Center(
                         child: TextButton.icon(
                           onPressed: () {},
-                          icon: Icon(Icons.delete,
-                              color: ColorName.redDelete, size: 20.sp),
+                          icon: Assets.icons.icTrash.svg(
+                            color: ColorName.redF44,
+                            width: 20.sp,
+                          ),
                           label: AppText(
                             context.s.delete_card,
-                            textColor: ColorName.redDelete,
+                            textColor: ColorName.redF44,
                             fontWeight: FontWeight.bold,
-                            fontSize: 16.sp,
+                            fontSize: 16,
                           ),
                         ),
                       ),
                     ),
-                    SizedBox(height: 20.h),
                   ],
                 ),
               ),
@@ -140,14 +142,16 @@ class CreateCardPage extends StatelessWidget {
                 color: ColorName.white,
                 boxShadow: [
                   BoxShadow(
-                    color: ColorName.black.withOpacity(0.05),
+                    color: ColorName.black.withValues(alpha: 0.05),
                     blurRadius: 10,
                     offset: const Offset(0, -5),
                   ),
                 ],
               ),
               child: AppButton(
-                onPressed: () {},
+                onPressed: () {
+                  //TODO: preview card
+                },
                 title: context.s.preview_card,
               ),
             ),

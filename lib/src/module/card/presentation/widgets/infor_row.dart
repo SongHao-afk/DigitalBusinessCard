@@ -1,7 +1,7 @@
 part of '../card_tab.dart';
 
 class InforRow extends StatelessWidget {
-  final IconData icon;
+  final SvgGenImage icon;
   final String text;
   const InforRow({super.key, required this.icon, required this.text});
 
@@ -11,9 +11,13 @@ class InforRow extends StatelessWidget {
       padding: EdgeInsets.symmetric(horizontal: 16.w).copyWith(bottom: 12.h),
       child: Row(
         children: [
-          CircleAvatar(
-            backgroundColor: Colors.black87,
-            child: Icon(icon, color: Colors.white, size: 18),
+          Container(
+            padding: EdgeInsets.all(8.w),
+            decoration: BoxDecoration(
+              color: Colors.black87,
+              borderRadius: BorderRadius.circular(50.r),
+            ),
+            child: icon.svg(color: Colors.white, width: 18.w),
           ),
           SizedBox(width: 12.w),
           Expanded(

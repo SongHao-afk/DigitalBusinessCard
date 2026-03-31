@@ -63,6 +63,7 @@ dependencies:
 
   #router
   auto_route: ^10.1.1
+  flutter_colorpicker: ^1.1.0
 
 
 dev_dependencies:

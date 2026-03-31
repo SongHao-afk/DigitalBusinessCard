@@ -1,5 +1,4 @@
 import 'package:camera/camera.dart';
-import 'package:digital_business_card/src/module/home/cubit/home_cubit.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -7,12 +6,15 @@ import 'package:permission_handler/permission_handler.dart';
 
 import '../../../../generated/assets.gen.dart';
 import '../../../../generated/colors.gen.dart';
+import '../../../common/constants/ui_const.dart';
 import '../../../common/extension/context_x.dart';
 import '../../../common/utils/app_dialog_helper.dart';
 import '../../../common/utils/getit_utils.dart';
+import '../../../common/utils/logger.dart';
 import '../../../common/widgets/app_button.dart';
 import '../../../common/widgets/app_cupertino_dialog.dart';
 import '../../../common/widgets/app_text.dart';
+import '../../home/cubit/home_cubit.dart';
 import '../cubit/scan_cubit.dart';
 import 'scan_mode.dart';
 
@@ -47,6 +49,10 @@ class _ScanBodyState extends State<ScanBody> {
 
   Future<void> _initializeCamera() async {
     final cameras = await availableCameras();
+    if (cameras.isEmpty) {
+      logger.w('No camera found');
+      return;
+    }
     final rearCamera = cameras.firstWhere(
       (camera) => camera.lensDirection == CameraLensDirection.back,
     );
@@ -183,7 +189,7 @@ class _ScanBodyState extends State<ScanBody> {
     return Container(
       padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
       decoration: BoxDecoration(
-        color: const Color(0xFFFBECE8),
+        color: ColorName.whiteFBE,
         borderRadius: BorderRadius.circular(16.r),
       ),
       child: Row(
@@ -276,7 +282,7 @@ class _ScanBodyState extends State<ScanBody> {
             Container(
               padding: EdgeInsets.all(12.w),
               decoration: const BoxDecoration(
-                color: Color(0xFF222222),
+                color: ColorName.black22,
                 shape: BoxShape.circle,
               ),
               child: Icon(Icons.image, color: Colors.white54, size: 28.w),
@@ -286,7 +292,7 @@ class _ScanBodyState extends State<ScanBody> {
               height: 72.w,
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
-                border: Border.all(color: const Color(0xFF333333), width: 6),
+                border: Border.all(color: ColorName.black33, width: 6),
               ),
             ),
             GestureDetector(
@@ -294,7 +300,7 @@ class _ScanBodyState extends State<ScanBody> {
               child: Container(
                 padding: EdgeInsets.all(12.w),
                 decoration: const BoxDecoration(
-                  color: Color(0xFF222222),
+                  color: ColorName.black22,
                   shape: BoxShape.circle,
                 ),
                 child: Icon(

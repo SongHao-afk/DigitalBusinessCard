@@ -1,12 +1,12 @@
 import 'package:auto_route/auto_route.dart';
-import 'package:digital_business_card/src/common/extension/string_x.dart';
-import 'package:digital_business_card/src/common/widgets/app_button.dart';
-import 'package:digital_business_card/src/common/widgets/app_text.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
+import '../../common/extension/string_x.dart';
 import '../../common/utils/app_dialog_helper.dart';
+import '../../common/widgets/app_button.dart';
 import '../../common/widgets/app_dialog.dart';
+import '../../common/widgets/app_text.dart';
 
 @RoutePage()
 class OnboardingPage extends StatelessWidget {
@@ -30,7 +30,9 @@ class OnboardingPage extends StatelessWidget {
                     title: 'Confirm',
                     icon: const Icon(Icons.warning),
                     child: AppText('Are you sure you want to continue?'),
-                    onTap: () {},
+                    onTap: () {
+                      //TODO: change UI
+                    },
                   ),
                 );
               },

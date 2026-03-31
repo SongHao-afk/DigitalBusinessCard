@@ -4,27 +4,32 @@
 
     <color name="whiteFE">#FEFEFE</color>
     <color name="white">#FFFFFF</color>
+    <color name="whiteFBE">#FBECE8</color>
 
     <color name="black07">#070707</color>
     <color name="black">#000000</color>
     <color name="black22">#222222</color>
+    <color name="black33">#333333</color>
+
+    <color name="transparent">#00000000</color>
 
     <color name="grayBE">#BEBEBE</color>
     <color name="grayF9">#F9F9F9</color>
     <color name="grayE5">#E5E5E5</color>
-    <color name="black07">#070707</color> 
-    <color name="black">#000000</color>
-    <color name="black22">#222222</color> 
+
     <color name="gray33">#333639</color> 
     <color name="grayBE">#BEBEBE</color> 
-    <color name="red_delete">#F44336</color> 
-    <color name="blue_premium">#2196F3</color> 
-    <color name="orange_arrow">#FFB74D</color> 
-    <color name="selector_blue">#2196F3</color>
-    <color name="selector_red">#F44336</color> 
-    <color name="selector_orange">#FF9800</color> 
-    <color name="selector_yellow">#FFEB3B</color> 
-    <color name="selector_brown">#795548</color> 
-    <color name="selector_green">#4CAF50</color>
-    <color name="transparent">#00000000</color>
+
+    <color name="redF44">#F44336</color> 
+
+    <color name="blue219">#2196F3</color> 
+
+    <color name="orangeFFB">#FFB74D</color> 
+    <color name="orangeFF9">#FF9800</color> 
+
+    <color name="yellowFFE">#FFEB3B</color> 
+
+    <color name="brown795">#795548</color> 
+
+    <color name="green4CA">#4CAF50</color>
 </resources>

@@ -12,7 +12,7 @@ class SocialLinksGrid extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final List<Map<String, dynamic>> socialItems = [
-      {'icon': Assets.icons.icPhone, 'label': 'Phone Number'}, 
+      {'icon': Assets.icons.icPhone, 'label': 'Phone Number'},
       {'icon': Assets.icons.icEmail, 'label': 'Email'},
       {'icon': Assets.icons.icLink, 'label': 'Link'},
       {'icon': Assets.icons.icAddress, 'label': 'Address'},
@@ -39,34 +39,31 @@ class SocialLinksGrid extends StatelessWidget {
     return Column(
       children: [
         Padding(
-          padding: EdgeInsets.symmetric(vertical: 20.h), 
+          padding: EdgeInsets.symmetric(vertical: 20.h),
           child: Container(
-            padding: EdgeInsets.symmetric(vertical: 10.h, horizontal: 20.w), 
+            padding: EdgeInsets.symmetric(vertical: 10.h, horizontal: 20.w),
             decoration: BoxDecoration(
-                color: ColorName.white,
-                borderRadius: BorderRadius.circular(10.w),
-                boxShadow: [
-                  BoxShadow(
-                    color: ColorName.black.withOpacity(0.05),
-                    blurRadius: 4.w,
-                    offset: Offset(0, 2.h),
-                  )
-                ]),
+              color: ColorName.grayF9,
+              borderRadius: BorderRadius.circular(8.r),
+              boxShadow: [
+                BoxShadow(
+                  color: ColorName.black.withValues(alpha: 0.05),
+                  blurRadius: 4.w,
+                  offset: Offset(0, 2.h),
+                ),
+              ],
+            ),
             child: Row(
               mainAxisSize: MainAxisSize.min,
               children: [
                 AppText(
-                  context.s.tap_to_add_field, 
+                  context.s.tap_to_add_field,
                   fontWeight: FontWeight.bold,
-                  fontSize: 15.sp, 
+                  fontSize: 15,
                   textColor: ColorName.black,
                 ),
                 SizedBox(width: 8.w),
-                Assets.icons.icAdd.svg( 
-                  width: 20.w,
-                  height: 20.h,
-                  color: ColorName.black,
-                ),
+                Assets.icons.icAdd.svg(width: 16.w, color: ColorName.black),
               ],
             ),
           ),
@@ -74,36 +71,40 @@ class SocialLinksGrid extends StatelessWidget {
 
         Container(
           width: double.infinity,
-          color: ColorName.grayE5, 
-          padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 30.h),
+          color: ColorName.grayE5,
+          padding: EdgeInsets.symmetric(horizontal: 16.w).copyWith(top: 20.h),
           child: GridView.builder(
             shrinkWrap: true,
             physics: const NeverScrollableScrollPhysics(),
             gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
               crossAxisCount: 3,
-              mainAxisSpacing: 30.h,
-              crossAxisSpacing: 10.w,
-              childAspectRatio: 0.85,
+              mainAxisSpacing: 4.h,
+              crossAxisSpacing: 4.w,
             ),
             itemCount: socialItems.length,
             itemBuilder: (context, index) {
               final item = socialItems[index];
               return Column(
                 children: [
-                  CircleAvatar(
-                    radius: 28.w,
-                    backgroundColor: ColorName.gray33,
-                    child: (item['icon'] as SvgGenImage).svg( 
-                      width: 26.w,
-                      height: 26.h,
-                      color: ColorName.white,
+                  Container(
+                    width: 56.w,
+                    height: 56.w,
+                    decoration: BoxDecoration(
+                      color: ColorName.gray33,
+                      borderRadius: BorderRadius.circular(50.r),
+                    ),
+                    child: Center(
+                      child: (item['icon'] as SvgGenImage).svg(
+                        width: 26.w,
+                        color: ColorName.white,
+                      ),
                     ),
                   ),
                   SizedBox(height: 10.h),
                   AppText(
-                    item['label'] as String, 
+                    item['label'] as String,
                     textAlign: TextAlign.center,
-                    fontSize: 13.sp,
+                    fontSize: 13,
                     fontWeight: FontWeight.w500,
                     textColor: ColorName.black,
                     maxLines: 2,
