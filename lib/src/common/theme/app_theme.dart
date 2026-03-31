@@ -25,7 +25,7 @@ class AppTheme {
       useMaterial3: true,
 
       // ========================
-      // COLOR
+      // InputDecorationTheme
       // ========================
       colorScheme: colorScheme,
       primaryColor: primary,
@@ -83,8 +83,6 @@ class AppTheme {
       // INPUT
       // ========================
       inputDecorationTheme: InputDecorationTheme(
-        filled: true,
-        fillColor: colorScheme.surfaceContainerHighest,
         border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
         enabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(12),
@@ -109,8 +107,21 @@ class AppTheme {
       // SWITCH / CHECKBOX / RADIO
       // ========================
       switchTheme: SwitchThemeData(
-        thumbColor: WidgetStatePropertyAll(primary),
-        trackColor: WidgetStatePropertyAll(primary.withValues(alpha: 0.4)),
+        thumbColor: WidgetStateProperty.resolveWith((states) {
+          if (states.contains(WidgetState.selected)) {
+            return primary; 
+          }
+          return Colors.grey; 
+        }),
+        trackColor: WidgetStateProperty.resolveWith((states) {
+          if (states.contains(WidgetState.selected)) {
+            return primary.withValues(alpha: 0.4); 
+          }
+          return Colors.grey.withValues(alpha: 0.4);
+        }),
+
+        trackOutlineColor: WidgetStatePropertyAll(Colors.transparent),
+        trackOutlineWidth: WidgetStatePropertyAll(0),
       ),
 
       checkboxTheme: CheckboxThemeData(

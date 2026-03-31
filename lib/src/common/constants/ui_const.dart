@@ -7,5 +7,7 @@ class UIConst {
   static const double defaultFontSize = 14;
   static const double mediumFontSize = 16;
   static const String appName = 'Digital Business Card';
+  static const String appShortName = 'Blinq';
   static const double iconSize = 24;
+  static const double toolbarHeight = 56;
 }

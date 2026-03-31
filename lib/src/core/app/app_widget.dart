@@ -6,6 +6,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:talker_flutter/talker_flutter.dart';
 
 import '../../../generated/l10n.dart';
+import '../../common/extension/app_x.dart';
 import '../../common/theme/app_theme.dart';
 import '../../common/theme/app_theme_wrapper.dart';
 import '../../common/utils/getit_utils.dart';
@@ -37,19 +38,22 @@ class AppWidget extends StatelessWidget {
             child: AppThemeWrapper(
               appTheme: AppTheme.create(),
               builder: (BuildContext context, ThemeData themeData) {
-                return MaterialApp.router(
-                  localizationsDelegates: const [
-                    S.delegate,
-                    GlobalMaterialLocalizations.delegate,
-                    GlobalWidgetsLocalizations.delegate,
-                    GlobalCupertinoLocalizations.delegate,
-                  ],
-                  debugShowCheckedModeBanner: false,
-                  theme: themeData,
-                  routerConfig: router.config(
-                    navigatorObservers: () => [
-                      TalkerRouteObserver(getIt<Talker>()),
+                return GestureDetector(
+                  onTap: () => unfocusKeyboard(),
+                  child: MaterialApp.router(
+                    localizationsDelegates: const [
+                      S.delegate,
+                      GlobalMaterialLocalizations.delegate,
+                      GlobalWidgetsLocalizations.delegate,
+                      GlobalCupertinoLocalizations.delegate,
                     ],
+                    debugShowCheckedModeBanner: false,
+                    theme: themeData,
+                    routerConfig: router.config(
+                      navigatorObservers: () => [
+                        TalkerRouteObserver(getIt<Talker>()),
+                      ],
+                    ),
                   ),
                 );
               },

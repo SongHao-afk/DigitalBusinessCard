@@ -1,9 +1,9 @@
 import 'package:auto_route/auto_route.dart';
-import 'package:digital_business_card/src/common/widgets/app_text.dart';
 import 'package:flutter/material.dart';
 import '../../../generated/colors.gen.dart';
 import '../../common/constants/ui_const.dart';
 import '../../common/utils/getit_utils.dart';
+import '../../common/widgets/app_text.dart';
 import '../datasource/local/storage.dart';
 import 'app_router.dart';
 

@@ -40,7 +40,6 @@ class AppCupertinoDialog extends StatelessWidget {
         content,
         textColor: ColorName.black,
         fontWeight: FontWeight.w400,
-        textAlign: TextAlign.left,
       ),
       actions: [
         CupertinoDialogAction(

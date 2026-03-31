@@ -29,7 +29,7 @@ class ScanModeButton extends StatelessWidget {
         ),
         child: Column(
           children: [
-            Icon(icon, color: Colors.white, size: 24.w),
+            Icon(icon, color: Colors.white, size: UIConst.iconSize.w),
             SizedBox(height: 4.h),
             AppText(
               label,
