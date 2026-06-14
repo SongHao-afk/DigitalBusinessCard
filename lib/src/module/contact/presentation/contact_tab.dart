@@ -1,15 +1,31 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
-import '../../../../generated/colors.gen.dart';
-import '../../../generated/assets.gen.dart';
-import '../../common/constants/ui_const.dart';
-import '../../common/extension/context_x.dart';
-import '../../common/widgets/app_button.dart';
-import '../../common/widgets/app_text.dart';
+import 'package:digital_business_card/generated/assets.gen.dart';
+import 'package:digital_business_card/generated/colors.gen.dart';
+import 'package:digital_business_card/src/common/constants/ui_const.dart';
+import 'package:digital_business_card/src/common/extension/context_x.dart';
+import 'package:digital_business_card/src/common/utils/getit_utils.dart';
+import 'package:digital_business_card/src/common/widgets/app_text.dart';
+import '../cubit/contact_cubit.dart';
+import 'widgets/contact_empty_state.dart';
+import 'widgets/share_card_button.dart';
 
 class ContactTab extends StatelessWidget {
   const ContactTab({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return BlocProvider(
+      create: (context) => getIt<ContactCubit>(),
+      child: const _ContactTabView(),
+    );
+  }
+}
+
+class _ContactTabView extends StatelessWidget {
+  const _ContactTabView();
 
   @override
   Widget build(BuildContext context) {
@@ -64,19 +80,19 @@ class ContactTab extends StatelessWidget {
               height: 44.h,
               decoration: BoxDecoration(
                 color: ColorName.grayF9,
-                borderRadius: BorderRadius.circular(12.w),
+                borderRadius: BorderRadius.circular(12.r),
                 border: Border.all(color: ColorName.grayBE, width: 1.w),
               ),
               child: TextField(
                 cursorColor: ColorName.black,
                 style: TextStyle(color: ColorName.black, fontSize: 17.sp),
+                onChanged: context.read<ContactCubit>().updateSearchQuery,
                 decoration: InputDecoration(
                   filled: true,
-                  fillColor: Colors.transparent,
+                  fillColor: ColorName.transparent,
                   border: InputBorder.none,
                   enabledBorder: InputBorder.none,
                   focusedBorder: InputBorder.none,
-
                   hintText: context.s.search,
                   hintStyle: TextStyle(
                     color: ColorName.grayBE,
@@ -97,59 +113,27 @@ class ContactTab extends StatelessWidget {
           Expanded(
             child: Padding(
               padding: EdgeInsets.symmetric(horizontal: 40.w),
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Container(
-                    width: 130.w,
-                    height: 130.h,
-                    decoration: BoxDecoration(
-                      color: ColorName.grayF9,
-                      shape: BoxShape.circle,
-                    ),
-                    child: Center(
-                      child: Assets.icons.icEmail.svg(
-                        width: 65.w,
-                        color: ColorName.primary.withValues(alpha: 0.5),
-                      ),
-                    ),
-                  ),
-                  SizedBox(height: 32.h),
-                  AppText(
-                    context.s.no_contacts_yet,
-                    fontSize: 20,
-                    fontWeight: FontWeight.bold,
-                    textColor: ColorName.black,
-                    textAlign: TextAlign.center,
-                  ),
-                  SizedBox(height: 12.h),
-                  AppText(
-                    context.s.share_back_description,
-                    textAlign: TextAlign.center,
-                    fontSize: 14,
-                    textColor: ColorName.grayBE,
-                  ),
-                  SizedBox(height: 40.h),
-                  SizedBox(
-                    width: 240.w,
-                    height: 60.h,
-                    child: AppButton(
-                      onPressed: () {},
-                      style: AppButtonStyle(
-                        backgroundColor: ColorName.black,
-                        borderColor: ColorName.grayBE,
-                        borderWidth: 1.w,
-                        textColor: ColorName.white,
-                      ),
-                      title: context.s.share_my_card,
-                      prefixIcon: Assets.icons.icShareCard.svg(
-                        width: 26.w,
-                        color: ColorName.white,
-                      ),
-                    ),
-                  ),
-                  SizedBox(height: 60.h),
-                ],
+              child: BlocBuilder<ContactCubit, ContactState>(
+                builder: (context, state) {
+                  if (state.isEmpty) {
+                    return Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        const ContactEmptyState(),
+                        SizedBox(height: 40.h),
+                        const ShareCardButton(),
+                        SizedBox(height: 60.h),
+                      ],
+                    );
+                  }
+
+                  return ListView.builder(
+                    itemCount: 0,
+                    itemBuilder: (context, index) {
+                      return const SizedBox.shrink();
+                    },
+                  );
+                },
               ),
             ),
           ),
