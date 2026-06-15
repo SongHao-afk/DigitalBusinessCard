@@ -47,7 +47,7 @@ class AppCupertinoDialog extends StatelessWidget {
             onCancel?.call();
             Navigator.of(context).pop();
           },
-          child: AppText(context.s.cancle, textColor: ColorName.primary),
+          child: AppText(context.s.cancel, textColor: ColorName.primary),
         ),
         CupertinoDialogAction(
           onPressed: () {

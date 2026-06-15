@@ -57,7 +57,7 @@ class CreateCardPage extends StatelessWidget {
           leading: TextButton(
             onPressed: () => context.router.maybePop(),
             child: AppText(
-              context.s.cancle,
+              context.s.cancel,
               maxLines: 1,
               textColor: ColorName.black,
               fontSize: 14,

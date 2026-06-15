@@ -30,7 +30,7 @@ class ColorSelectorSection extends StatelessWidget {
           ),
           actions: <Widget>[
             TextButton(
-              child: AppText(context.s.cancle, textColor: ColorName.black),
+              child: AppText(context.s.cancel, textColor: ColorName.black),
               onPressed: () {
                 Navigator.of(dialogContext).pop();
               },

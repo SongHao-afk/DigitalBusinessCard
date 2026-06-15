@@ -8,8 +8,8 @@ import '../../../../generated/colors.gen.dart';
 import '../../../common/constants/ui_const.dart';
 import '../../../common/extension/context_x.dart';
 import '../../card/presentation/card_tab.dart';
-import '../../contact/contact_tab.dart';
-import '../../notetaker/notetalker_tab.dart';
+import '../../contact/presentation/contact_tab.dart';
+import '../../notetaker/presentation/notetaker_tab.dart';
 import '../../scan/presentation/scan_bottomsheet.dart';
 import '../cubit/home_cubit.dart';
 
@@ -36,7 +36,7 @@ class _HomePageState extends State<HomePage> {
             children: [
               const CardTab(),
               const SizedBox.shrink(),
-              const NoteTakerTab(),
+              const NotetakerTab(),
               const ContactTab(),
             ],
           ),

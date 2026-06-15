@@ -1,14 +1,14 @@
 {
     "@@locale": "en",
 
-    "cancle": "Cancle",
+    "cancel": "Cancel",
     
-    "confirm": "Comfirm",
+    "confirm": "Confirm",
 
     "error": "Error",
     "enter": "Enter",
 
-    "something_error": "Something error",
+    "something_went_wrong": "Something went wrong",
     "success": "Successful",
 
     "my_cards": "My Cards",
@@ -58,10 +58,13 @@
     "no_contacts_yet": "No contacts yet",
     "share_back_description": "When you share your card and they share their details back, it will appear here.",
     "share_my_card": "Share my card",
-    "no_contacts_yet": "No contacts yet",
-
-    "share_back_description": "When you share your card and they share their details back, it will appear here.",
-
-    "share_my_card": "Share my card"
-
+    "take_ai_notes": "Take AI notes in person",
+    "capture_insights": "Capture insights from meetings, networking, or quick thoughts, linked to your contacts.",
+    "always_get_consent": "Always get consent before taking notes during calls.",
+    "take_note": "Take note",
+    "pause": "Pause",
+    "end": "End",
+    "mock_chat_msg_1": "Yeah, I've been living in Boston for as long as I can remember.",
+    "mock_chat_msg_2": "That's amazing, I'm guessing you're a big red sox fan?",
+    "mock_chat_msg_3": "Haha, yeah huge sox fan"
 }
